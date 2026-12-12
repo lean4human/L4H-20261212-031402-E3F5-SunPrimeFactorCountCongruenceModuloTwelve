@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-031402-E3F5-SunPrimeFactorCountCongruenceModuloTwelve",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Sun conjectured that every real cutoff $x\\ge 14$ satisfies\n\n$$\n\\#\\{k\\in\\mathbb{Z}_{>0}: k\\le x,\\ 12\\mid k-\\Omega(k)\\}>\\frac{x}{12}.\n$$",
+          "title": "Sun’s conjecture on the prime factor count congruence modulo twelve",
+          "value": "The conjecture asks whether the count of positive integers congruent to their total number of prime factors modulo twelve exceeds the uniform benchmark at every real cutoff from fourteen onward."
+        },
+        "zh": {
+          "statement": "孙智伟猜想下列不等式对每个实数截点 $x\\ge 14$ 都成立。\n\n$$\n\\#\\{k\\in\\mathbb{Z}_{>0}: k\\le x,\\ 12\\mid k-\\Omega(k)\\}>\\frac{x}{12}.\n$$",
+          "title": "孙智伟关于素因子总数模十二同余的猜想",
+          "value": "该猜想问，在从十四开始的每个实数截点，模十二同余于自身素因子总数的正整数个数是否严格超过均匀分布基准。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Page eight of the thirteenth author version, Conjecture One dot Two, the strict lower bound for modulus twelve and the threshold in the list immediately below.",
+        "path": "README.md",
+        "prior_credit": "Zhi-Wei Sun formulated the strict lower bound for modulus twelve with the threshold fourteen, based on computation reported in the thirteenth author version.",
+        "revision": "08692f13b512d830d13b045a5896287bf5c44ac5",
+        "sha256": "c619230a90fcb3fdce4afe61640dd437bde75713c4e287ce2b3830bb9da806ee"
+      },
+      "state": "preparing",
+      "target_digest": "c3d99508acf6a39d913b236e8c818b14c7f937bd2f1293667bab662c439532dd"
+    }
+  }
 }
