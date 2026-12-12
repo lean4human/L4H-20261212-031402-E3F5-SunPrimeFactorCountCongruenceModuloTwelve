@@ -31,11 +31,11 @@
         "locator": "Page eight of the thirteenth author version, Conjecture One dot Two, the strict lower bound for modulus twelve and the threshold in the list immediately below.",
         "path": "README.md",
         "prior_credit": "Zhi-Wei Sun formulated the strict lower bound for modulus twelve with the threshold fourteen, based on computation reported in the thirteenth author version.",
-        "revision": "08692f13b512d830d13b045a5896287bf5c44ac5",
-        "sha256": "c619230a90fcb3fdce4afe61640dd437bde75713c4e287ce2b3830bb9da806ee"
+        "revision": "8344fcea6771e127abef5008d785940f469b34b3",
+        "sha256": "51a64c9cdb86dcd285fae2051bf2ed6a20df8a7c8fb52670bb253e72f62f8ccd"
       },
       "state": "preparing",
-      "target_digest": "c3d99508acf6a39d913b236e8c818b14c7f937bd2f1293667bab662c439532dd"
+      "target_digest": "3c6998adc04e843675260ad0dc1828c3511000be652aef8fa4affcd6473a6297"
     }
   }
 }
