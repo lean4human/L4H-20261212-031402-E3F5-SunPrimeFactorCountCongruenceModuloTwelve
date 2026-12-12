@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Sun conjectured that every real cutoff $x\\ge 14$ satisfies",
+      "id": "real-cutoff",
+      "lean_fragment": "  ∀ x : ℝ, (14 : ℝ) ≤ x →\n    x / 12 <",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $x\\in\\mathbb{R}$ with $x\\ge 14$. For a positive integer $k$, let $\\Omega(k)$ count its prime factors with multiplicity, with $\\Omega(1)=0$.",
+      "id": "prime-factor-count",
+      "lean_fragment": "(fun k => (12 : ℤ) ∣ (k : ℤ) - (ArithmeticFunction.cardFactors k : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\#\\{k\\in\\mathbb{Z}_{>0}: k\\le x,\\ 12\\mid k-\\Omega(k)\\}>\\frac{x}{12}.\n$$",
+      "id": "positive-integer-range",
+      "lean_fragment": "(((Finset.Icc (1 : ℕ) ⌊x⌋₊).filter",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\#\\{k\\in\\mathbb{Z}_{>0}: k\\le x,\\ 12\\mid k-\\Omega(k)\\}>\\frac{x}{12}.\n$$",
+      "id": "divisibility-modulo-twelve",
+      "lean_fragment": "(fun k => (12 : ℤ) ∣ (k : ℤ) - (ArithmeticFunction.cardFactors k : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\#\\{k\\in\\mathbb{Z}_{>0}: k\\le x,\\ 12\\mid k-\\Omega(k)\\}>\\frac{x}{12}.\n$$",
+      "id": "strict-lower-bound",
+      "lean_fragment": "    x / 12 <\n      (((Finset.Icc (1 : ℕ) ⌊x⌋₊).filter\n        (fun k => (12 : ℤ) ∣ (k : ℤ) - (ArithmeticFunction.cardFactors k : ℤ))).card : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-08692f13b512d830d13b045a5896287bf5c44ac5",
+  "reading": {
+    "en": {
+      "contribution": "This target records the modulus twelve clause as a Lean proposition for every real cutoff of at least fourteen. Each positive integer contributes once if its difference from its prime factor count, taken with multiplicity, is divisible by twelve.",
+      "credit": "Zhi-Wei Sun proposed the strict bound in Conjecture One dot Two of On a Pair of Zeta Functions. The threshold fourteen is listed on page eight of the thirteenth author version.",
+      "motivation": "Sun used computation to ask whether, at each admissible real cutoff, the number of positive integers at most that cutoff and congruent to their own prime factor count modulo twelve exceeds one twelfth of the cutoff.",
+      "statement": "Sun conjectured that every real cutoff $x\\ge 14$ satisfies\n\n$$\n\\#\\{k\\in\\mathbb{Z}_{>0}: k\\le x,\\ 12\\mid k-\\Omega(k)\\}>\\frac{x}{12}.\n$$",
+      "title": "Sun’s conjecture on the prime factor count congruence modulo twelve"
+    },
+    "zh": {
+      "contribution": "本条目将模十二子问写成 Lean 命题，覆盖所有不小于十四的实数截点。每个不超过截点的正整数，若与按重数计算的素因子总数之差被十二整除，就计入一次。",
+      "credit": "模十二的严格下界由孙智伟在《一对泽塔函数》的猜想一点二中提出。作者第十三版第八页明确列出阈值十四。",
+      "motivation": "孙智伟受计算结果启发，询问不超过每个符合条件的实数截点、且与自身素因子总数模十二同余的正整数，其个数是否严格超过该截点的十二分之一。",
+      "statement": "孙智伟猜想下列不等式对每个实数截点 $x\\ge 14$ 都成立。\n\n$$\n\\#\\{k\\in\\mathbb{Z}_{>0}: k\\le x,\\ 12\\mid k-\\Omega(k)\\}>\\frac{x}{12}.\n$$",
+      "title": "孙智伟关于素因子总数模十二同余的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-031402-E3F5-SunPrimeFactorCountCongruenceModuloTwelve",
+  "review_scope": {
+    "boundary_cases": "Fourteen is included, a positive integer equal to the cutoff is counted when it passes the filter, and at a noninteger cutoff only the set of indices is floored.",
+    "correspondence": {
+      "conclusion": "At every admissible cutoff the number of qualifying indices must strictly exceed the real cutoff divided by twelve.",
+      "correspondence": "The natural closed interval through the floor enumerates exactly the positive indices. The integer filter and real cardinality comparison translate the original count and strict direction.",
+      "definitions": "The paper’s capital Omega counts prime factors with multiplicity. The frozen target uses the Mathlib total factor count and tests integer divisibility of the resulting difference.",
+      "hypotheses": "The cutoff may be any real number at least fourteen. The counted indices are positive integers at most that cutoff.",
+      "reviewer": "site-review-Q4-QnlNXozWMoJIvrpEcQqjh6mOTkG8UIjWmhD_Adkg",
+      "scope": "The target records the explicitly listed modulus twelve clause of Conjecture One dot Two and its exact threshold.",
+      "source_statement": "Sun’s thirteenth author version on page eight asserts the strict lower bound for the listed moduli other than four and gives fourteen as the threshold for twelve."
+    },
+    "dependencies": "The frozen file imports Mathlib for the real and integer operations, natural floor, finite intervals and filters, and the total prime-factor count.",
+    "domains": "The cutoff and benchmark are real, the interval and cardinality are natural, and the difference is formed and tested for divisibility in the integers.",
+    "nonvacuity": "The antecedent holds at cutoff fourteen. Among the fourteen positive indices, thirteen and fourteen pass the filter, so the first cutoff has a nonzero count and a strict comparison.",
+    "preparer": "site-publication-08692f13b512d830d13b045a5896287bf5c44ac5",
+    "reviewer": "site-review-Q4-QnlNXozWMoJIvrpEcQqjh6mOTkG8UIjWmhD_Adkg",
+    "source_sha256": "c619230a90fcb3fdce4afe61640dd437bde75713c4e287ce2b3830bb9da806ee",
+    "target_digest": "c3d99508acf6a39d913b236e8c818b14c7f937bd2f1293667bab662c439532dd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Page eight of the thirteenth author version, Conjecture One dot Two, the strict lower bound for modulus twelve and the threshold in the list immediately below.",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun formulated the strict lower bound for modulus twelve with the threshold fourteen, based on computation reported in the thirteenth author version.",
+    "revision": "08692f13b512d830d13b045a5896287bf5c44ac5",
+    "sha256": "c619230a90fcb3fdce4afe61640dd437bde75713c4e287ce2b3830bb9da806ee"
+  },
+  "source_digest": "c619230a90fcb3fdce4afe61640dd437bde75713c4e287ce2b3830bb9da806ee",
+  "sources": {
+    "README.md": {
+      "sha256": "c619230a90fcb3fdce4afe61640dd437bde75713c4e287ce2b3830bb9da806ee"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ x : ℝ, (14 : ℝ) ≤ x →\n    x / 12 <\n      (((Finset.Icc (1 : ℕ) ⌊x⌋₊).filter\n        (fun k => (12 : ℤ) ∣ (k : ℤ) - (ArithmeticFunction.cardFactors k : ℤ))).card : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "c3d99508acf6a39d913b236e8c818b14c7f937bd2f1293667bab662c439532dd"
+  },
+  "target_id": "proposition"
+}

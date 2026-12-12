@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The cutoff fourteen is included, and real cutoffs strictly between consecutive integers are covered by the same universal binder.",
+      "clause": "real-cutoff",
+      "conclusion": "At every admissible cutoff the sentence requires the indicated strict comparison between the count and the real benchmark.",
+      "definitions": "The cutoff is the real argument of both the counting function and the benchmark, and the natural floor is used for the integer range.",
+      "dependencies": "The binder uses Mathlib real order and the numeral fourteen, with the hypothesis passed directly as a propositional implication.",
+      "hypotheses": "The threshold list gives fourteen for modulus twelve, and the antecedent in Lean makes that lower endpoint inclusive.",
+      "nonvacuity": "The real number fourteen satisfies the antecedent, so there is a cutoff to which the comparison must apply.",
+      "quantifiers": "The paper uses every cutoff from the listed threshold onward, and the Lean binder ranges over all real cutoffs.",
+      "scope_and_credit": "This is the threshold stated by Zhi-Wei Sun for modulus twelve in Conjecture One dot Two of the fixed author version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The factorization of one is empty, and repeated primes contribute once for each occurrence, as in the total count for four.",
+      "clause": "prime-factor-count",
+      "conclusion": "The divisibility test subtracts the total factor count of the tested integer, exactly the paper’s use of capital Omega.",
+      "definitions": "The paper defines capital Omega as the number of prime factors with multiplicity, which is the Mathlib total factor count.",
+      "dependencies": "ArithmeticFunction.cardFactors supplies the multiplicity count and its natural value is cast to an integer before subtraction.",
+      "hypotheses": "The displayed description defines the counting function on the positive integer indices already selected by the interval.",
+      "nonvacuity": "The definition applies to actual indices, including one with no factors and four with two copies of the prime two.",
+      "quantifiers": "The factor-count convention applies to each positive integer tested inside the finite set for an arbitrary admissible real cutoff.",
+      "scope_and_credit": "The definition follows Sun’s abstract and introductory definition of capital Omega and supports only the selected modulus clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The range includes an integer at the cutoff when the cutoff is integral and includes precisely the integers through its floor otherwise.",
+      "clause": "positive-integer-range",
+      "conclusion": "The interval is the finite domain of the set whose cardinality is compared with the real benchmark.",
+      "definitions": "A natural interval from one to the natural floor represents exactly the positive integers bounded by the real cutoff.",
+      "dependencies": "Finset.Icc provides the closed natural interval, and Mathlib’s natural floor determines the upper endpoint.",
+      "hypotheses": "The lower bound on the real cutoff guarantees that the natural floor agrees with the usual nonnegative integer floor.",
+      "nonvacuity": "At the smallest cutoff the interval contains the integers from one through fourteen, so the count has a substantive domain.",
+      "quantifiers": "For each admissible real cutoff the counting variables range over all positive integers at most that cutoff.",
+      "scope_and_credit": "The positive indices are the positive integer summatory convention of Sun’s paper, with only the letter for the index renamed.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The filter excludes one because its difference is one and includes thirteen because its difference is twelve.",
+      "clause": "divisibility-modulo-twelve",
+      "conclusion": "Exactly the indices whose difference is a multiple of twelve contribute once to the cardinality on the right of the Lean inequality.",
+      "definitions": "The filter tests integer divisibility of the index minus its total number of prime factors counted with multiplicity.",
+      "dependencies": "Both natural quantities are cast to integers before subtraction, and Mathlib integer divisibility expresses the paper’s condition.",
+      "hypotheses": "The filter is applied only to the positive integers through the real cutoff, under the stated threshold hypothesis.",
+      "nonvacuity": "Both passing and failing indices occur already at the first cutoff, so the test selects a proper nonempty subset there.",
+      "quantifiers": "The same test is performed on every positive integer in the cutoff interval, and twelve is fixed throughout the statement.",
+      "scope_and_credit": "Sun explicitly lists modulus twelve among the strict lower bound cases of Conjecture One dot Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The benchmark varies with a nonintegral cutoff even when the underlying count stays constant, and equality would violate the claim.",
+      "clause": "strict-lower-bound",
+      "conclusion": "Putting the real benchmark to the left of a strict less-than sign is equivalent to the paper’s strict greater-than comparison.",
+      "definitions": "The cardinality is cast to the reals and compared with the cutoff divided by twelve using real division.",
+      "dependencies": "Mathlib finite-set cardinality and its natural-to-real coercion put the count in the same ordered field as the benchmark.",
+      "hypotheses": "The inequality is conditional on the inclusive real threshold and uses the interval and congruence as the count definition.",
+      "nonvacuity": "At cutoff fourteen the qualifying integers are thirteen and fourteen, and their count two exceeds fourteen divided by twelve.",
+      "quantifiers": "The strict comparison must hold for every real cutoff of at least fourteen, with all qualifying positive integers counted.",
+      "scope_and_credit": "The strict lower bound is Sun’s modulus twelve subquestion. The parent conjecture assigns a strict upper bound to modulus four.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "783b9f18e8de5dad4413a147a96e597d0fdd805b9531a329e4faf9ba56f63e7b",
+  "repository": "lean4human/L4H-20261212-031402-E3F5-SunPrimeFactorCountCongruenceModuloTwelve",
+  "reviewer_operation": "site-review-Q4-QnlNXozWMoJIvrpEcQqjh6mOTkG8UIjWmhD_Adkg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked Sun’s definition of capital Omega and the complete statement and threshold list on page eight of the thirteenth author version. The positive indices, inclusive real cutoff from fourteen onward, integer modulus twelve filter and strict lower bound all occur in the frozen manuscript and Lean target. The modulus twelve clause can be read directly from the original threshold list and strict lower bound line.",
+  "source_digest": "c619230a90fcb3fdce4afe61640dd437bde75713c4e287ce2b3830bb9da806ee",
+  "target_id": "proposition"
+}
