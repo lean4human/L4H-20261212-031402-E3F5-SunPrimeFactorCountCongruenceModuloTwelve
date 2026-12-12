@@ -24,6 +24,30 @@
           "value": "该猜想问，在从十四开始的每个实数截点，模十二同余于自身素因子总数的正整数个数是否严格超过均匀分布基准。"
         }
       },
+      "review": {
+        "boundary_cases": "Fourteen is included, a positive integer equal to the cutoff is counted when it passes the filter, and at a noninteger cutoff only the set of indices is floored.",
+        "correspondence": {
+          "conclusion": "At every admissible cutoff the number of qualifying indices must strictly exceed the real cutoff divided by twelve.",
+          "correspondence": "The natural closed interval through the floor enumerates exactly the positive indices. The integer filter and real cardinality comparison translate the original count and strict direction.",
+          "definitions": "The paper’s capital Omega counts prime factors with multiplicity. The frozen target uses the Mathlib total factor count and tests integer divisibility of the resulting difference.",
+          "hypotheses": "The cutoff may be any real number at least fourteen. The counted indices are positive integers at most that cutoff.",
+          "reviewer": "site-review-Edy86i-4LpjiKjhggCpDoPA3CWVWb7Tlwpcu2bDtdks",
+          "scope": "The target records the explicitly listed modulus twelve clause of Conjecture One dot Two and its exact threshold.",
+          "source_statement": "Sun’s thirteenth author version on page eight asserts the strict lower bound for the listed moduli other than four and gives fourteen as the threshold for twelve."
+        },
+        "dependencies": "Mathlib supplies the natural floor, finite interval, factor multiplicity, integer divisibility, and real comparison. The filter binds a natural index and uses integer coercions for subtraction.",
+        "domains": "The cutoff and benchmark are real, the interval and cardinality are natural, and the difference is formed and tested for divisibility in the integers.",
+        "evidence": {
+          "audit_sha256": "7ec6af3d18478ab157c329a03f06f27bca1474421a3147c82ec26fcfa7368da6",
+          "owner_pull_request": 2,
+          "proposal_sha256": "17dfa894836d8e72c3880a1c8207324587f7994b948a1c1ffa1dbccffc208024"
+        },
+        "nonvacuity": "The antecedent holds at cutoff fourteen. Among the fourteen positive indices, thirteen and fourteen pass the filter, so the first cutoff has a nonzero count and a strict comparison.",
+        "preparer": "site-publication-8344fcea6771e127abef5008d785940f469b34b3",
+        "reviewer": "site-review-Edy86i-4LpjiKjhggCpDoPA3CWVWb7Tlwpcu2bDtdks",
+        "source_sha256": "51a64c9cdb86dcd285fae2051bf2ed6a20df8a7c8fb52670bb253e72f62f8ccd",
+        "target_digest": "3c6998adc04e843675260ad0dc1828c3511000be652aef8fa4affcd6473a6297"
+      },
       "source": {
         "authors": [
           "Zhi-Wei Sun"
@@ -34,7 +58,7 @@
         "revision": "8344fcea6771e127abef5008d785940f469b34b3",
         "sha256": "51a64c9cdb86dcd285fae2051bf2ed6a20df8a7c8fb52670bb253e72f62f8ccd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3c6998adc04e843675260ad0dc1828c3511000be652aef8fa4affcd6473a6297"
     }
   }
